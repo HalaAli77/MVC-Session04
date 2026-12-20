@@ -1,0 +1,36 @@
+body {
+    background-color: #f5f7fb;
+}
+
+.avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background-color: #1f2f5c;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+}
+
+.avatar-lg {
+    width: 90px;
+    height: 90px;
+    font-size: 28px;
+}
+
+.card {
+    border-radius: 12px;
+    border: 1px solid #e4e8f0;
+}
+
+.btn-main {
+    background-color: #1f2f5c;
+    color: #fff;
+}
+
+.btn-main:hover {
+    background-color: #16224a;
+    color: #fff;
+}

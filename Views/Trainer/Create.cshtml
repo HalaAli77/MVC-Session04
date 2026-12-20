@@ -1,0 +1,94 @@
+@model CreateTrainerViewModel
+@{
+    ViewData["Title"] = "Add trainer";
+}
+
+<h2 class="fw-bold">Add trainer</h2>
+<p class="text-muted">The hire date is set to today automatically.</p>
+
+<form asp-action="Create" method="post" class="card p-4">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <h5 class="fw-bold">Personal info</h5>
+    <p class="text-muted small">Email and phone must be unique.</p>
+
+    <div class="mb-3">
+        <label asp-for="Name" class="form-label"></label>
+        <input asp-for="Name" class="form-control" placeholder="e.g. Mona Adel" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+
+    <div class="row mb-3">
+        <div class="col-md-6">
+            <label asp-for="Email" class="form-label"></label>
+            <input asp-for="Email" class="form-control" placeholder="name@example.com" />
+            <span asp-validation-for="Email" class="text-danger"></span>
+        </div>
+        <div class="col-md-6">
+            <label asp-for="Phone" class="form-label"></label>
+            <input asp-for="Phone" class="form-control" placeholder="01xxxxxxxxx" />
+            <span asp-validation-for="Phone" class="text-danger"></span>
+        </div>
+    </div>
+
+    <div class="row mb-3">
+        <div class="col-md-6">
+            <label asp-for="DateOfBirth" class="form-label"></label>
+            <input asp-for="DateOfBirth" class="form-control" />
+            <span asp-validation-for="DateOfBirth" class="text-danger"></span>
+        </div>
+        <div class="col-md-6">
+            <label asp-for="Gender" class="form-label"></label>
+            <div class="d-flex gap-4 mt-1">
+                @foreach (var gender in Enum.GetValues<Gender>())
+                {
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" asp-for="Gender" value="@gender" id="gender-@gender" />
+                        <label class="form-check-label" for="gender-@gender">@gender</label>
+                    </div>
+                }
+            </div>
+            <span asp-validation-for="Gender" class="text-danger"></span>
+        </div>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Specialty" class="form-label"></label>
+        <select asp-for="Specialty" asp-items="Html.GetEnumSelectList<Specialty>()" class="form-select">
+            <option value="">Choose a specialty</option>
+        </select>
+        <span asp-validation-for="Specialty" class="text-danger"></span>
+    </div>
+
+    <hr />
+
+    <h5 class="fw-bold">Address</h5>
+    <p class="text-muted small">Letters, numbers and spaces only.</p>
+
+    <div class="row mb-3">
+        <div class="col-md-4">
+            <label asp-for="BuildingNumber" class="form-label"></label>
+            <input asp-for="BuildingNumber" class="form-control" />
+            <span asp-validation-for="BuildingNumber" class="text-danger"></span>
+        </div>
+        <div class="col-md-4">
+            <label asp-for="Street" class="form-label"></label>
+            <input asp-for="Street" class="form-control" />
+            <span asp-validation-for="Street" class="text-danger"></span>
+        </div>
+        <div class="col-md-4">
+            <label asp-for="City" class="form-label"></label>
+            <input asp-for="City" class="form-control" />
+            <span asp-validation-for="City" class="text-danger"></span>
+        </div>
+    </div>
+
+    <div class="d-flex justify-content-end gap-3">
+        <a class="btn btn-link text-dark" asp-action="Index">Cancel</a>
+        <button type="submit" class="btn btn-main">Save trainer</button>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

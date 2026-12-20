@@ -1,0 +1,56 @@
+@model IEnumerable<TrainerViewModel>
+@{
+    ViewData["Title"] = "Trainers";
+}
+
+<div class="d-flex justify-content-between align-items-start mb-3">
+    <div>
+        <h2 class="fw-bold">Trainers</h2>
+        <p class="text-muted">The coaching team. Trainers run the sessions on the schedule.</p>
+    </div>
+    <a class="btn btn-main" asp-action="Create">Add trainer</a>
+</div>
+
+<div class="card p-3 mb-4">
+    <div class="d-flex justify-content-between align-items-center">
+        <input id="searchBox" class="form-control w-25" placeholder="Search by name, specialty or email" />
+        <span class="text-muted">@Model.Count() trainers</span>
+    </div>
+</div>
+
+<div class="row" id="trainersList">
+    @foreach (var trainer in Model)
+    {
+        <div class="col-md-4 mb-4 trainer-item" data-search="@($"{trainer.Name} {trainer.Specialty} {trainer.Email}".ToLower())">
+            <div class="card p-3">
+                <div class="d-flex align-items-center mb-3">
+                    <div class="avatar me-3">@trainer.Initials</div>
+                    <div>
+                        <div class="fw-bold">@trainer.Name</div>
+                        <span class="badge bg-light text-dark">@trainer.Specialty</span>
+                    </div>
+                </div>
+                <div class="text-muted small mb-1">@trainer.Email</div>
+                <div class="text-muted small mb-1">@trainer.Phone</div>
+                <div class="text-muted small mb-3">@trainer.Address</div>
+                <hr />
+                <div class="d-flex gap-2">
+                    <a class="btn btn-outline-secondary btn-sm" asp-action="Details" asp-route-id="@trainer.Id">View</a>
+                    <a class="btn btn-outline-secondary btn-sm" asp-action="Edit" asp-route-id="@trainer.Id">Edit</a>
+                    <a class="btn btn-outline-danger btn-sm" asp-action="Delete" asp-route-id="@trainer.Id">Delete</a>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    <script>
+        $("#searchBox").on("input", function () {
+            var text = $(this).val().toLowerCase();
+            $(".trainer-item").each(function () {
+                $(this).toggle($(this).data("search").indexOf(text) > -1);
+            });
+        });
+    </script>
+}
